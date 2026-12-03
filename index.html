@@ -411,7 +411,8 @@ footer {
   }
 }
 
-/* PRINT ONLY VOUCHER - CLEAN SINGLE PAGE */
+
+/* PRINT ONLY VOUCHER - FIXED */
 
 @media print {
 
@@ -431,37 +432,28 @@ footer {
     overflow: visible !important;
   }
 
-  body::before,
-  body::after {
-    display: none !important;
-  }
+  /* Hide website without removing its layout */
 
-  /* Hide all website elements */
   body * {
-    display: none !important;
+    visibility: hidden !important;
   }
 
-  /* Remove parent layouts */
-  main.page,
-  #visitor-section {
-    display: contents !important;
-  }
+  /* Show only the voucher */
 
-  /* Show only voucher */
   #voucher-result {
     display: block !important;
-    position: relative !important;
+    visibility: visible !important;
 
-    width: 180mm !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
     max-width: 100% !important;
-
     height: auto !important;
-    max-height: none !important;
 
-    margin: 25mm auto 0 !important;
+    margin: 0 !important;
     padding: 12mm !important;
-
-    box-sizing: border-box !important;
 
     background: white !important;
     color: black !important;
@@ -469,17 +461,16 @@ footer {
     border: 3px dashed #176b37 !important;
     border-radius: 12px !important;
 
+    box-shadow: none !important;
     overflow: visible !important;
+
+    text-align: center !important;
 
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-
-    text-align: center !important;
   }
 
-  /* Restore voucher contents */
   #voucher-result * {
-    display: revert !important;
     visibility: visible !important;
     color: black;
   }
@@ -513,12 +504,12 @@ footer {
     font-weight: bold !important;
   }
 
-  /* Hide buttons */
   #voucher-result .voucher-actions {
     display: none !important;
   }
 
 }
+
 </style>
 </head>
 
