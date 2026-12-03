@@ -2,672 +2,996 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dilshad Store | Kharumpur Majhar-Sharif Market</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * { box-sizing: border-box; }
+<title>সফিকুল ইসলাম স্টোর | খড়মপুর মাজার শরীফ</title>
 
-    html { min-height: 100%; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif;
-      line-height: 1.8;
-      color: #20251f;
-      background: #e9eee7;
-      position: relative;
-      isolation: isolate;
-      padding: 28px 16px;
-    }
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background: url("images.jfif") center center / cover no-repeat;
-      opacity: 0.30;
-      transform: scale(1.02);
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif;
+  line-height: 1.9;
+  color: #20251f;
+  background: #e9eee7;
+  position: relative;
+  isolation: isolate;
+  padding: 28px 16px;
+}
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: rgba(255, 255, 255, 0.48);
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("images.jfif") center center / cover no-repeat;
+  opacity: 0.30;
+}
 
-   .page {
-      width: min(920px, 100%);
-      margin: 0 auto;
-      padding: clamp(20px, 5vw, 44px);
-      background: rgba(143, 171, 204, 0.938);
-    
-      border: 4mm ridge rgba(238, 215, 5, 0.993);
-      border-radius: 22px;
-      box-shadow: 0 12px 40px rgba(25, 45, 25, .16);
-      backdrop-filter: blur(5px);
-    }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255,255,255,0.48);
+}
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+.page {
+  width: min(960px, 100%);
+  margin: auto;
+  padding: clamp(20px, 5vw, 44px);
+  background: rgba(143,171,204,0.94);
+  border: 4mm ridge #e6d505;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(25,45,25,.16);
+  backdrop-filter: blur(5px);
+}
 
-    .store-photo {
-      display: block;
-      width: min(100%, 420px);
-      max-height: 240px;
-      object-fit: cover;
-      margin: 0 auto 20px;
-      border-radius: 16px;
-      box-shadow: 0 5px 18px rgba(0,0,0,.16);
-    }
+/* Header */
 
-    h1 {
-      color: #174d2a;
-      line-height: 1.35;
-      margin: 12px 0;
-    }
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-    h2 {
-      color: #8a4c12;
-      margin: 8px 0;
-    }
+.store-photo {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 250px;
+  object-fit: cover;
+  margin: 20px auto;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16);
+}
 
-    h3 {
-      font-size: 1.08rem;
-      font-weight: 500;
-    }
+h1 {
+  color: #174d2a;
+  line-height: 1.5;
+  margin: 18px 0;
+  text-align: center;
+}
 
-    h2, h3 { line-height: 1.7; }
+h2 {
+  color: #8a4c12;
+  line-height: 1.6;
+  margin: 18px 0;
+}
 
-    section { margin-top: 28px; }
+h3 {
+  line-height: 1.7;
+  font-weight: 600;
+}
 
-    ul { padding-left: 1.5rem; }
+section {
+  margin-top: 35px;
+  margin-bottom: 25px;
+}
 
-    li { margin: 7px 0; }
+/* Paragraph Padding */
 
-    .contact {
-      padding: 18px;
-      background: rgba(235, 245, 232, .9);
-      border-left: 5px solid #39834b;
-      border-radius: 10px;
-      overflow-wrap: anywhere;
-    }
+p {
+  padding: 13px 17px;
+  margin: 15px 0;
+  line-height: 2;
+  background: rgba(255,255,255,0.40);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
+ul {
+  padding-left: 25px;
+}
 
-    a.button {
-      display: inline-block;
-      padding: 10px 17px;
-      border-radius: 9px;
-      background: #176b37;
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
-    }
+li {
+  margin: 9px 0;
+}
 
-    a.button:hover { background: #105329; }
+/* Product Dropdown */
 
-    .allah-section { text-align: center; }
+.product-intro {
+  text-align: center;
+}
 
-    .allah-image {
-      width: min(250px, 80%);
-      height: auto;
-      border-radius: 12px;
-      margin: 10px auto;
-    }
+.product-category {
+  margin: 16px 0;
+  background: rgba(247,255,245,0.93);
+  border: 1px solid #8ab28d;
+  border-left: 6px solid #176b37;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08);
+  transition: 0.25s;
+}
 
-    .visitor-form {
-      display: block;
-      width: 100%;
-      margin-top: 30px;
-      padding: 22px;
-      background: rgba(240, 248, 240, 0.95);
-      border-radius: 15px;
-      text-align: left;
-    }
+.product-category:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
 
-    .visitor-form form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+.product-category summary {
+  padding: 15px 18px;
+  cursor: pointer;
+  color: #174d2a;
+  font-size: 17px;
+  font-weight: bold;
+  background: rgba(220,241,220,.85);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 
-    .visitor-form label {
-      display: block;
-      width: 100%;
-      margin-top: 8px;
-      font-weight: bold;
-    }
+.product-category summary::-webkit-details-marker {
+  display: none;
+}
 
-    .visitor-form input,
-    .visitor-form select,
-    .visitor-form textarea {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin: 0;
-      border: 1px solid #b8c8b8;
-      border-radius: 8px;
-      font-size: 16px;
-    }
+.product-category summary::after {
+  content: "+";
+  font-size: 24px;
+  color: #176b37;
+  flex-shrink: 0;
+}
 
-    .visitor-form textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+.product-category[open] summary::after {
+  content: "−";
+}
 
-    .visitor-form button,
-    .voucher-actions button {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin-top: 15px;
-      background: #176b37;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.product-list {
+  padding: 12px 22px 18px;
+  background: rgba(255,255,255,.8);
+}
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+.product-list ul {
+  margin: 0;
+  padding-left: 25px;
+}
 
-    #form-status {
-      text-align: center;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
+.product-list li {
+  padding: 5px 7px;
+  margin: 5px 0;
+  border-bottom: 1px dashed #d1dfd1;
+}
 
-    .voucher-result {
-      display: none;
-      margin-top: 25px;
-      padding: 24px;
-      border: 2px dashed #39834b;
-      border-radius: 15px;
-      background: #f5fff4;
-      text-align: center;
-    }
+.product-note {
+  color: #6c481c;
+  font-size: 14px;
+  margin-top: 10px;
+}
 
-    .voucher-code {
-      display: inline-block;
-      margin: 12px 0;
-      padding: 10px 18px;
-      border: 2px dashed #176b37;
-      border-radius: 9px;
-      color: #176b37;
-      font-size: 25px;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
+/* Contact */
 
-    .voucher-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+.contact {
+  padding: 22px;
+  background: rgba(235,245,232,.95);
+  border-left: 6px solid #39834b;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
 
-    .voucher-actions button {
-      flex: 1;
-      min-width: 140px;
-    }
+.contact p {
+  background: rgba(255,255,255,.65);
+}
 
-    .voucher-actions .secondary {
-      background: #8a4c12;
-    }
+/* Buttons */
 
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      color: #526052;
-      font-size: .92rem;
-    }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
 
-    @media (max-width: 600px) {
-      body { padding: 12px 9px; }
+a.button {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: #176b37;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: .2s;
+}
 
-      .page {
-        padding: 20px 16px;
-        border-radius: 15px;
-      }
+a.button:hover {
+  background: #105329;
+  transform: translateY(-2px);
+}
 
-      h1 { font-size: 1.55rem; }
-      h2 { font-size: 1.3rem; }
-    }
+/* Visitor Form */
 
-    @media print {
-      @page { margin: 15mm; }
+.visitor-form {
+  width: 100%;
+  margin-top: 35px;
+  padding: 24px;
+  background: rgba(240,248,240,.97);
+  border-radius: 15px;
+}
 
-      body {
-        padding: 0;
-        background: white;
-      }
+.visitor-form p {
+  text-align: center;
+}
 
-      body::before,
-      body::after {
-        display: none;
-      }
+.visitor-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-      body * {
-        visibility: hidden;
-      }
+.visitor-form label {
+  margin-top: 8px;
+  font-weight: bold;
+}
 
-      #voucher-result,
-      #voucher-result * {
-        visibility: visible;
-      }
+.visitor-form input,
+.visitor-form select,
+.visitor-form textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 0;
+  border: 1px solid #b8c8b8;
+  border-radius: 8px;
+  font-size: 16px;
+}
 
-      #voucher-result {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        background: white;
-        color: black;
-        border: 2px dashed #176b37;
-      }
+.visitor-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
 
-      .voucher-actions {
-        display: none !important;
-      }
-    }
-  </style>
+.visitor-form button,
+.voucher-actions button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  background: #176b37;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#form-status {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Voucher */
+
+.voucher-result {
+  display: none;
+  margin-top: 25px;
+  padding: 24px;
+  border: 2px dashed #39834b;
+  border-radius: 15px;
+  background: #f5fff4;
+  text-align: center;
+}
+
+.voucher-code {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 10px 18px;
+  border: 2px dashed #176b37;
+  border-radius: 9px;
+  color: #176b37;
+  font-size: 25px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.voucher-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.voucher-actions button {
+  flex: 1;
+  min-width: 140px;
+}
+
+.voucher-actions .secondary {
+  background: #8a4c12;
+}
+
+/* Allah Section */
+
+.allah-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.allah-image {
+  width: min(250px,80%);
+  height: auto;
+  border-radius: 12px;
+  margin: 15px auto;
+  display: block;
+}
+
+/* Footer */
+
+footer {
+  margin-top: 35px;
+  padding: 18px;
+  text-align: center;
+  color: #354b35;
+  font-size: .92rem;
+  background: rgba(255,255,255,.4);
+  border-radius: 10px;
+}
+
+/* Mobile Design */
+
+@media (max-width:600px) {
+  body {
+    padding: 12px 9px;
+  }
+
+  .page {
+    padding: 20px 14px;
+    border-radius: 15px;
+    border-width: 3px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    padding: 12px;
+  }
+
+  .product-category summary {
+    padding: 13px;
+    font-size: 15px;
+  }
+
+  .product-list {
+    padding: 10px 13px 15px;
+  }
+
+  .visitor-form {
+    padding: 16px;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+
+  a.button {
+    width: 100%;
+  }
+
+  .voucher-actions {
+    flex-direction: column;
+  }
+}
+
+/* Print Voucher */
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #voucher-result,
+  #voucher-result * {
+    visibility: visible;
+  }
+
+  #voucher-result {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    background: white;
+    color: black;
+    border: 2px dashed #176b37;
+  }
+
+  .voucher-actions {
+    display: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="page">
-
-    <header>
-       <h1> কেল্লা শহীদ মাজার কমপ্লেক্স ।</h1>
-      <h2> সফিকুল ইসলাম-স্টোর </h2>
-
-      <img class="store-photo" src="images.jfif" alt="Dilshad Store">
-      <br> 
-      <a href="https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%A1%E0%A6%BC%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AB"> 
-        খড়মপুর মাজার শরীফ সর্ম্পকে জানতে এখানে চাপুন</a>   
-      <img class="store-photo" src="dilshad.jfif" alt="Dilshad Store">
-<br>
-    <h1> স্টোর-স্টোরেজ</h1>
-      <br>
-      <h3>গৃহস্থালি ও কৃষি কাজের মজবুত ও টেকসই সব সরঞ্জাম এখন এক ছাদের নিচে! 🛠️🌾</h3>
-<br>
-    
-    <h2>আমাদের সম্পর্কে</h2>
-    <p>
-      <b> সফিকুল ইসলাম-স্টোর আপনাকে স্বাগতম।
-        আমাদের কাছে প্রয়োজনীয় পণ্য সাশ্রয়ী মূল্যে পাওয়া যায়। </b>  
-    </p>
-
-      <p>
-        আপনার বাড়ি, বাগান, কৃষি কাজ কিংবা যেকোনো ভারী কাজের জন্য
-        প্রয়োজন সেরা মানের এবং টেকসই লোহার সরঞ্জাম?
-        আমরা দিচ্ছি খাঁটি লোহার তৈরি সব ধরনের মালামাল,
-        যা আপনার কাজকে করবে আরও সহজ ও নিরাপদ।
-      </p>
-    </header>
-    <h1> সোশ্যাল মিডিয়া প্ল্যাটফর্ম ও প্রযুক্তির মধ্যে ‍আমরা আছি আপনাদের হাতের নাগালে </h1>
-  <br>
-    <br> 
-    <ul>
- <li> নিখুঁত হাতের কাজে তৈরি হচ্ছে আপনাদের পছন্দের পণ্য!</li>
- <li> একদম ফ্রেশ ও সেরা মানের জিনিস কীভাবে তৈরি হয় দেখুন।</li>
- <li> আমাদের দক্ষ কারিগরদের কাজের কিছু মুহূর্ত।</li>
-    </ul>
-      <section class="links">
-      <a class="button"
-         href="http://www.youtube.com/@mddilshad-ik6eg"
-         target="_blank"
-         rel="noopener">
-        আমাদের YouTube Channel
-      </a>
-
-      <a class="button"
-         href="https://vt.tiktok.com/ZSsU1ryvu/"
-         target="_blank"
-         rel="noopener">
-       আমাদের TikTok Channel
-      </a>
-
-      <a class="button"
-         href="https://www.facebook.com/reel/1449898603926724/?app=fbl"
-         target="_blank"
-         rel="noopener">
-      আমাদের Facebook Channel
-      </a>
-    </section>
-
-  <br>
-
-    <section>
-      <h2>আমাদের দোকানে যা যা পাবেন:</h2>
-      <ul>
-        <li>✅ ধারালো ও মজবুত দা ও বঁটি</li>
-        <li>✅ ভারী কাঠ বা গাছ কাটার কুড়াল</li>
-        <li>✅ মাটি কাটার কোদাল ও শাবল</li>
-        <li>✅ নৌকা ও ট্রলারের জন্য মজবুত লঙ্গর</li>
-        <li>✅ যেকোনো ধরনের লোহার রড, পাত ও হার্ডওয়্যার সামগ্রী</li>
-        <li>✅ এছাড়াও অর্ডার অনুযায়ী যেকোনো লোহার সরঞ্জাম তৈরি করে দেওয়া হয়।</li>
-        <li> ✅ ধারালো ও মজবুত দা ও বঁটি </li>
-       <li> ✅ ধান ও ঘাস কাটার কাস্ত </li>
-     <li>  ✅ মাংস ও হাড় কাটার চাপাত </li>
-     <li>  ✅ মাছ ও সবজি কাটার ছুরি ও চাকু</li>
-      <li> ✅ কাঠের কাজ করার বাটালি ও করাত</li>
-      <li> ✅ মাটি খোঁড়া ও নিড়ানির খুরপি ও নিড়ান</li>
-      <li> ✅ নারকেল ও সুপারি কাটার জাঁতি ও শাবল</li>
-      <li> ✅ ফসল কাটার হাসুয়া ও কাঁচ</li>
-      <li> ✅ জমিতে মই বা লাঙল দেওয়ার ফাল </li>
-      <li> ✅ বাঁশ ও বেত চেরার দাউলি ও ছুরি </li>
-       <li>✅ হাতুড়ি, সাঁড়াশি ও পেরেক তোলার যন্ত্র  </li>
-      <li> ✅ লোহার শিকল, আংটা ও দরজার কবজা </li>
-      <li> ✅ ঘর তৈরির পেরেক, গজাল ও লোহার রড </li>
-      <li> ✅ রান্নার লোহার কড়াই, তাওয়া ও খুন্তি  </li>
-      <li> ✅ কয়লা বা আগুন নাড়ার চিমটা ও সাঁড়াশি  </li>
-      <li> ✅ পশু জবাই ও চামড়া ছাড়ানোর বিশেষ ছুরি  </li>
-      <li> ✅ গাছের ডাল ছাঁটার কাটারি ও রামদা  </li>
-       <li>✅ গরুর গাড়ির চাকার হাল ও লোহার পাত  </li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>কেন আমাদের দোকান থেকে নেবেন?</h2>
-      <ul>
-        <li>🔹 শতভাগ খাঁটি ও উন্নত মানের লোহার নিশ্চয়তা।</li>
-        <li>🔹 দীর্ঘস্থায়ী ধার ও মজবুত ফিনিশিং।</li>
-        <li>🔹 পাইকারি ও খুচরা—উভয় মূল্যে সাশ্রয়ী দামে কেনার সুযোগ।</li>
-      </ul>
-    </section>
-
-    <section class="contact">
-      <h2>আজই চলে আসুন আমাদের দোকানে অথবা ফোনে অর্ডার করুন!</h2>
-
-      <p>📍 ঠিকানা:/অবস্থান: ব্রাহ্মণবাড়িয়ার আখাউড়া পৌর এলাকার খড়মপুরে অবস্থিত <br>
-        কেল্লা শহীদ মাজার কমপ্লেক্স ও আশেপাশের সড়ক (মাজার রোড / আজমপুর রোড)।</p>
-
-
-      <br> <br> <a class="button"
-           href="https://wa.me/8801778080857"
-           target="_blank"
-           rel="noopener">
-          📞 যোগাযোগ: +8801647874200
-      
-         
-        <a class="button"
-           href="https://wa.me/8801778080857"
-           target="_blank"
-           rel="noopener">
-          Order on WhatsApp
-        </a>
-      
-    </section>
-
-    <section class="links">
-      <a class="button"
-         href="http://www.youtube.com/@mddilshad-ik6eg"
-         target="_blank"
-         rel="noopener">
-        আমাদের YouTube Channel
-      </a>
-
-      <a class="button"
-         href="https://vt.tiktok.com/ZSsU1ryvu/"
-         target="_blank"
-         rel="noopener">
-       আমাদের TikTok Channel
-      </a>
-
-      <a class="button"
-         href="https://www.facebook.com/reel/1449898603926724/?app=fbl"
-         target="_blank"
-         rel="noopener">
-      আমাদের Facebook Channel
-      </a>
-    </section>
-
-    <section class="visitor-form" id="visitor-section">
-
-      <h2 style="text-align:center;">
-        For 5% Discount, Leave a Message
-      </h2>
-
-      <p style="text-align:center;">
-        আমাদের দোকান সম্পর্কে আপনার মতামত জানান।
-      </p>
-
-      <form id="visitor-form">
-
-        <label for="visitor_name">Your Name:</label>
-        <input type="text"
-               id="visitor_name"
-               name="visitor_name"
-               placeholder="Enter your name"
-               maxlength="100"
-               required>
-
-        <label for="visitor_email">Email Address:</label>
-        <input type="email"
-               id="visitor_email"
-               name="visitor_email"
-               placeholder="Enter your email"
-               maxlength="254"
-               required>
-
-        <label for="gender">Gender:</label>
-        <select id="gender" name="gender" required>
-          <option value="">Select Gender</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Other">Other</option>
-        </select>
-
-        <label for="visit_status">Have you visited our shop?</label>
-        <select id="visit_status" name="visit_status" required>
-          <option value="">Select an option</option>
-          <option value="Like this shop">Yes, I like this shop</option>
-          <option value="Not yet visited">Not yet visited</option>
-        </select>
-
-        <label for="country">Your Country:</label>
-        <input type="text"
-               id="country"
-               name="country"
-               placeholder="Enter your country"
-               maxlength="100"
-               required>
-
-        <label for="message">Your Message:</label>
-        <textarea id="message"
-                  name="message"
-                  maxlength="2000"
-                  placeholder="Write your message here..."
-                  required></textarea>
-
-        <button type="submit" id="submit-button">
-          Submit & Get 5% Discount
-        </button>
-
-      </form>
-
-      <p id="form-status" role="status" aria-live="polite"></p>
-
-      <div class="voucher-result" id="voucher-result">
-
-        <h2>🎉 Congratulations!</h2>
-
-        <h3>DILSHAD STORE - 5% DISCOUNT VOUCHER</h3>
-
-        <p>আপনার জন্য তৈরি হয়েছে ৫% Discount Voucher!</p>
-
-        <p>Your Voucher Code:</p>
-
-        <div class="voucher-code" id="voucher-code"></div>
-
-        <p>
-          Discount:
-          <strong>5%</strong>
-        </p>
-
-        <p>
-          Expiry Date:
-          <strong id="voucher-expiry"></strong>
-        </p>
-
-        <p>Thank you for visiting Dilshad Store!</p>
-
-        <div class="voucher-actions">
-          <button type="button" onclick="window.print()">
-            Print / Save PDF
-          </button>
-
-          <button type="button"
-                  class="secondary"
-                  onclick="copyVoucher()">
-            Copy Voucher Code
-          </button>
-        </div>
-
-      </div>
-
-    </section>
-
-    <section class="allah-section">
-      <h2>I LOVE ALLAH</h2>
-
-      <img class="allah-image"
-           src="Allah.jpg"
-           alt="Allah wallpaper">
-
-      <p>IF YOU WANT MORE WALLPAPER, GET FROM HERE</p>
-    </section>
-
-    <footer>
-      #দা_কুড়াল #লোহার_দোকান #কৃষি_সরঞ্জাম #হার্ডওয়্যার #মজবুত_সরঞ্জাম #ব্যবসা
-    </footer>
-
-  </main>
-
-  <script>
-    const SUPABASE_FUNCTION_URL =
-      "https://rphzwgvuufgsqywtjaet.supabase.co/functions/v1/create-voucher";
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_kKQnI8XElAU3_QpWQg48nA_RtFh26Bt";
-
-    const visitorForm = document.getElementById("visitor-form");
-    const submitButton = document.getElementById("submit-button");
-    const formStatus = document.getElementById("form-status");
-    const voucherResult = document.getElementById("voucher-result");
-
-    visitorForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      if (!visitorForm.reportValidity()) {
-        return;
-      }
-
-      submitButton.disabled = true;
-      submitButton.textContent = "Please wait...";
-      formStatus.style.color = "#8a4c12";
-      formStatus.textContent = "আপনার Voucher তৈরি হচ্ছে...";
-
-      const formData = new FormData(visitorForm);
-
-      const visitorData = {
-        visitor_name: formData.get("visitor_name"),
-        visitor_email: formData.get("visitor_email"),
-        gender: formData.get("gender"),
-        visit_status: formData.get("visit_status"),
-        country: formData.get("country"),
-        message: formData.get("message")
-      };
-
-      try {
-        const response = await fetch(SUPABASE_FUNCTION_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
-          },
-          body: JSON.stringify(visitorData)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(
-            result.error || "Voucher তৈরি করা যায়নি। আবার চেষ্টা করুন।"
-          );
-        }
-
-        document.getElementById("voucher-code").textContent =
-          result.voucher_code;
-
-        const expiryDate = new Date(result.expiry_date);
-
-        document.getElementById("voucher-expiry").textContent =
-          expiryDate.toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-          });
-
-        voucherResult.style.display = "block";
-        visitorForm.style.display = "none";
-
-        formStatus.style.color = "#176b37";
-        formStatus.textContent = "আপনার Voucher সফলভাবে তৈরি হয়েছে!";
-
-        voucherResult.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
-      } catch (error) {
-        console.error("Voucher error:", error);
-
-        formStatus.style.color = "#c62828";
-        formStatus.textContent =
-          error.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit & Get 5% Discount";
-      }
-    });
-
-    function copyVoucher() {
-      const code =
-        document.getElementById("voucher-code").textContent;
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(code)
-          .then(function() {
-            alert("Voucher Code copied: " + code);
-          })
-          .catch(function() {
-            alert("Voucher Code: " + code);
-          });
-      } else {
-        alert("Your Voucher Code: " + code);
-      }
-    }
-  </script>
+
+<main class="page">
+
+<header>
+
+<h1>কেল্লা শহীদ মাজার কমপ্লেক্স</h1>
+
+<h2>সফিকুল ইসলাম-স্টোর</h2>
+
+<img class="store-photo"
+     src="images.jfif"
+     alt="দোকানের ছবি">
+
+<a href="https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%A1%E0%A6%BC%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AB"
+   target="_blank"
+   rel="noopener">
+খড়মপুর মাজার শরীফ সম্পর্কে জানতে এখানে চাপুন
+</a>
+
+<img class="store-photo"
+     src="dilshad.jfif"
+     alt="স্টোরের ছবি">
+
+<h1>স্টোর ও হার্ডওয়্যার সামগ্রী</h1>
+
+<h3>
+গৃহস্থালি ও কৃষি কাজের মজবুত ও টেকসই সব সরঞ্জাম এখন এক ছাদের নিচে! 🛠️🌾
+</h3>
+
+<h2>আমাদের সম্পর্কে</h2>
+
+<p>
+<strong>সফিকুল ইসলাম-স্টোরে আপনাকে স্বাগতম।</strong>
+আমাদের কাছে প্রয়োজনীয় পণ্য সাশ্রয়ী মূল্যে পাওয়া যায়।
+</p>
+
+<p>
+আপনার বাড়ি, বাগান, কৃষিকাজ কিংবা যেকোনো ভারী কাজের জন্য
+প্রয়োজন সেরা মানের এবং টেকসই লোহার সরঞ্জাম?
+আমরা দিচ্ছি বিভিন্ন ধরনের লোহার মালামাল,
+যা আপনার কাজকে করবে আরও সহজ ও নিরাপদ।
+</p>
+
+</header>
+
+<!-- Social Media -->
+
+<section>
+
+<h2>সোশ্যাল মিডিয়া ও প্রযুক্তির মাধ্যমে আমরা আছি আপনাদের হাতের নাগালে</h2>
+
+<ul>
+<li>নিখুঁত হাতের কাজে তৈরি হচ্ছে আপনাদের পছন্দের পণ্য!</li>
+<li>সেরা মানের জিনিস কীভাবে তৈরি হয় দেখুন।</li>
+<li>আমাদের দক্ষ কারিগরদের কাজের কিছু মুহূর্ত দেখুন।</li>
+</ul>
+
+<div class="links">
+
+<a class="button"
+   href="https://www.youtube.com/@mddilshad-ik6eg"
+   target="_blank"
+   rel="noopener">
+আমাদের YouTube Channel
+</a>
+
+<a class="button"
+   href="https://vt.tiktok.com/ZSsU1ryvu/"
+   target="_blank"
+   rel="noopener">
+আমাদের TikTok Channel
+</a>
+
+<a class="button"
+   href="https://www.facebook.com/reel/1449898603926724/?app=fbl"
+   target="_blank"
+   rel="noopener">
+আমাদের Facebook Channel
+</a>
+
+</div>
+</section>
+
+<!-- 10 Product Categories -->
+
+<section id="products">
+
+<h2>🛠️ আমাদের দোকানের পণ্যের তালিকা</h2>
+
+<p class="product-intro">
+নিচের প্রতিটি বিভাগে ক্লিক করুন।
+আপনার প্রয়োজনীয় পণ্যের নাম দেখতে পাবেন।
+</p>
+
+<details class="product-category">
+<summary>১. দা, বঁটি ও কাটার সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>দা</li>
+<li>বঁটি</li>
+<li>চাপাতি</li>
+<li>রামদা</li>
+<li>মাছ কাটার ছুরি</li>
+<li>সবজি কাটার ছুরি</li>
+<li>চাকু</li>
+<li>মাংস কাটার কাটারি</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>২. কৃষি ও জমি চাষের সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>কোদাল</li>
+<li>শাবল</li>
+<li>কাস্তে</li>
+<li>হাসুয়া</li>
+<li>খুরপি</li>
+<li>নিড়ানি</li>
+<li>লাঙলের ফাল</li>
+<li>জমি চাষের লোহার সরঞ্জাম</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৩. কাঠ ও বাঁশ কাটার সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>করাত</li>
+<li>বাটালি</li>
+<li>দাউলি</li>
+<li>বাঁশ চেরার ছুরি</li>
+<li>কাঠ কাটার কুড়াল</li>
+<li>কাঠের কাজের লোহার সরঞ্জাম</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৪. নৌকা ও ট্রলারের সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>নৌকার লঙ্গর</li>
+<li>ট্রলারের লঙ্গর</li>
+<li>লোহার শিকল</li>
+<li>লোহার আংটা</li>
+<li>নৌকার হুক</li>
+<li>ভারী লোহার পাত</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৫. নির্মাণ ও হার্ডওয়্যার সামগ্রী</summary>
+<div class="product-list">
+<ul>
+<li>লোহার রড</li>
+<li>লোহার পাত</li>
+<li>লোহার পেরেক</li>
+<li>গজাল</li>
+<li>দরজার কবজা</li>
+<li>লোহার হুক</li>
+<li>লোহার আংটা</li>
+<li>অন্যান্য হার্ডওয়্যার সামগ্রী</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৬. রান্নাঘর ও গৃহস্থালি সামগ্রী</summary>
+<div class="product-list">
+<ul>
+<li>লোহার কড়াই</li>
+<li>তাওয়া</li>
+<li>খুন্তি</li>
+<li>চিমটা</li>
+<li>আগুন নাড়ানোর সরঞ্জাম</li>
+<li>নারকেল কাটার জাঁতি</li>
+<li>সুপারি কাটার জাঁতি</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৭. হাতের কাজ ও মেরামতের সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>হাতুড়ি</li>
+<li>সাঁড়াশি</li>
+<li>পেরেক তোলার যন্ত্র</li>
+<li>লোহার কাটার সরঞ্জাম</li>
+<li>লোহার মেরামতের সরঞ্জাম</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৮. পশুপালন ও খামারের সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>পশু জবাইয়ের বিশেষ ছুরি</li>
+<li>চামড়া ছাড়ানোর ছুরি</li>
+<li>খামারের কাটার সরঞ্জাম</li>
+<li>পশুর খাবারের পাত্র</li>
+<li>গরুর গাড়ির চাকার লোহার পাত</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>৯. বাগান ও গাছপালা পরিচর্যার সরঞ্জাম</summary>
+<div class="product-list">
+<ul>
+<li>গাছের ডাল ছাঁটার কাটারি</li>
+<li>বাগানের ছোট কোদাল</li>
+<li>বাগানের খুরপি</li>
+<li>নিড়ানি</li>
+<li>গাছ কাটার দা</li>
+<li>বাগানের প্রয়োজনীয় লোহার সরঞ্জাম</li>
+</ul>
+</div>
+</details>
+
+<details class="product-category">
+<summary>১০. অর্ডার অনুযায়ী তৈরি লোহার পণ্য</summary>
+<div class="product-list">
+<ul>
+<li>বিশেষ মাপের লোহার লঙ্গর</li>
+<li>কাস্টম লোহার আংটা</li>
+<li>বিশেষ মাপের লোহার পাত</li>
+<li>প্রয়োজন অনুযায়ী লোহার রড</li>
+<li>নিজস্ব ডিজাইনের লোহার সরঞ্জাম</li>
+<li>অন্যান্য অর্ডারকৃত পণ্য</li>
+</ul>
+<p class="product-note">
+বিশেষ পণ্য তৈরির জন্য আগে দোকানে যোগাযোগ করুন।
+</p>
+</div>
+</details>
+
+</section>
+
+<!-- Why Choose Us -->
+
+<section>
+
+<h2>কেন আমাদের দোকান থেকে নেবেন?</h2>
+
+<ul>
+<li>🔹 ভালো মানের লোহার সরঞ্জাম।</li>
+<li>🔹 দীর্ঘস্থায়ী ধার ও মজবুত ফিনিশিং।</li>
+<li>🔹 পাইকারি ও খুচরা কেনার সুযোগ।</li>
+<li>🔹 অর্ডার অনুযায়ী পণ্য তৈরির ব্যবস্থা।</li>
+</ul>
+
+</section>
+
+<!-- Contact -->
+
+<section class="contact">
+
+<h2>আজই চলে আসুন আমাদের দোকানে অথবা ফোনে অর্ডার করুন!</h2>
+
+<p>
+📍 ঠিকানা: ব্রাহ্মণবাড়িয়ার আখাউড়া পৌর এলাকার খড়মপুরে অবস্থিত
+কেল্লা শহীদ মাজার কমপ্লেক্স ও আশেপাশের সড়ক
+(মাজার রোড / আজমপুর রোড)।
+</p>
+
+<div class="links">
+
+<a class="button"
+   href="tel:+8801647874200">
+📞 ফোন: +8801647874200
+</a>
+
+<a class="button"
+   href="https://wa.me/8801647874200"
+   target="_blank"
+   rel="noopener">
+Order on WhatsApp
+</a>
+
+</div>
+
+</section>
+
+<!-- Visitor Form -->
+
+<section class="visitor-form" id="visitor-section">
+
+<h2 style="text-align:center;">
+For 5% Discount, Leave a Message
+</h2>
+
+<p>
+আমাদের দোকান সম্পর্কে আপনার মতামত জানান।
+</p>
+
+<form id="visitor-form">
+
+<label for="visitor_name">Your Name:</label>
+<input type="text"
+       id="visitor_name"
+       name="visitor_name"
+       placeholder="Enter your name"
+       maxlength="100"
+       required>
+
+<label for="visitor_email">Email Address:</label>
+<input type="email"
+       id="visitor_email"
+       name="visitor_email"
+       placeholder="Enter your email"
+       maxlength="254"
+       required>
+
+<label for="gender">Gender:</label>
+<select id="gender" name="gender" required>
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+</select>
+
+<label for="visit_status">Have you visited our shop?</label>
+<select id="visit_status" name="visit_status" required>
+<option value="">Select an option</option>
+<option value="Like this shop">Yes, I like this shop</option>
+<option value="Not yet visited">Not yet visited</option>
+</select>
+
+<label for="country">Your Country:</label>
+<input type="text"
+       id="country"
+       name="country"
+       placeholder="Enter your country"
+       maxlength="100"
+       required>
+
+<label for="message">Your Message:</label>
+<textarea id="message"
+          name="message"
+          maxlength="2000"
+          placeholder="Write your message here..."
+          required></textarea>
+
+<button type="submit" id="submit-button">
+Submit & Get 5% Discount
+</button>
+
+</form>
+
+<p id="form-status" role="status" aria-live="polite"></p>
+
+<div class="voucher-result" id="voucher-result">
+
+<h2>🎉 Congratulations!</h2>
+
+<h3>DILSHAD STORE - 5% DISCOUNT VOUCHER</h3>
+
+<p>আপনার জন্য তৈরি হয়েছে ৫% Discount Voucher!</p>
+
+<p>Your Voucher Code:</p>
+
+<div class="voucher-code" id="voucher-code"></div>
+
+<p>
+Discount: <strong>5%</strong>
+</p>
+
+<p>
+Expiry Date: <strong id="voucher-expiry"></strong>
+</p>
+
+<p>Thank you for visiting Dilshad Store!</p>
+
+<div class="voucher-actions">
+
+<button type="button" onclick="window.print()">
+Print / Save PDF
+</button>
+
+<button type="button"
+        class="secondary"
+        onclick="copyVoucher()">
+Copy Voucher Code
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- Allah -->
+
+<section class="allah-section">
+
+<h2>I LOVE ALLAH</h2>
+
+<img class="allah-image"
+     src="Allah.jpg"
+     alt="Allah wallpaper">
+
+<p>IF YOU WANT MORE WALLPAPER, GET FROM HERE</p>
+
+</section>
+
+<footer>
+#দা_কুড়াল #লোহার_দোকান #কৃষি_সরঞ্জাম
+#হার্ডওয়্যার #মজবুত_সরঞ্জাম #ব্যবসা
+</footer>
+
+</main>
+
+<script>
+const SUPABASE_FUNCTION_URL =
+"https://rphzwgvuufgsqywtjaet.supabase.co/functions/v1/create-voucher";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_kKQnI8XElAU3_QpWQg48nA_RtFh26Bt";
+
+const visitorForm = document.getElementById("visitor-form");
+const submitButton = document.getElementById("submit-button");
+const formStatus = document.getElementById("form-status");
+const voucherResult = document.getElementById("voucher-result");
+
+visitorForm.addEventListener("submit", async function(event) {
+
+event.preventDefault();
+
+if (!visitorForm.reportValidity()) {
+return;
+}
+
+submitButton.disabled = true;
+submitButton.textContent = "Please wait...";
+
+formStatus.style.color = "#8a4c12";
+formStatus.textContent = "আপনার Voucher তৈরি হচ্ছে...";
+
+const formData = new FormData(visitorForm);
+
+const visitorData = {
+visitor_name: formData.get("visitor_name"),
+visitor_email: formData.get("visitor_email"),
+gender: formData.get("gender"),
+visit_status: formData.get("visit_status"),
+country: formData.get("country"),
+message: formData.get("message")
+};
+
+try {
+
+const response = await fetch(SUPABASE_FUNCTION_URL, {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+"apikey": SUPABASE_PUBLISHABLE_KEY,
+"Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+},
+body: JSON.stringify(visitorData)
+});
+
+const result = await response.json();
+
+if (!response.ok || !result.success) {
+throw new Error(
+result.error || "Voucher তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+);
+}
+
+document.getElementById("voucher-code").textContent =
+result.voucher_code;
+
+const expiryDate = new Date(result.expiry_date);
+
+document.getElementById("voucher-expiry").textContent =
+expiryDate.toLocaleDateString("en-GB", {
+day: "2-digit",
+month: "long",
+year: "numeric"
+});
+
+voucherResult.style.display = "block";
+visitorForm.style.display = "none";
+
+formStatus.style.color = "#176b37";
+formStatus.textContent = "আপনার Voucher সফলভাবে তৈরি হয়েছে!";
+
+voucherResult.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+
+} catch (error) {
+
+console.error("Voucher error:", error);
+
+formStatus.style.color = "#c62828";
+formStatus.textContent =
+error.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+
+submitButton.disabled = false;
+submitButton.textContent = "Submit & Get 5% Discount";
+
+}
+
+});
+
+function copyVoucher() {
+
+const code =
+document.getElementById("voucher-code").textContent;
+
+if (navigator.clipboard && window.isSecureContext) {
+
+navigator.clipboard.writeText(code)
+.then(function() {
+alert("Voucher Code copied: " + code);
+})
+.catch(function() {
+alert("Voucher Code: " + code);
+});
+
+} else {
+
+alert("Your Voucher Code: " + code);
+
+}
+
+}
+</script>
 
 </body>
 </html>
