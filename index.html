@@ -411,29 +411,24 @@ footer {
   }
 }
 
-/* Print Voucher */
-
-
-/* Print Only Voucher - Single Page */
-
-/* FINAL - ONE PAGE VOUCHER PRINT */
+/* PRINT ONLY VOUCHER - CLEAN SINGLE PAGE */
 
 @media print {
 
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 12mm;
   }
 
   html,
   body {
     width: 100% !important;
-    height: 0 !important;
+    height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
     background: white !important;
+    overflow: visible !important;
   }
 
   body::before,
@@ -441,33 +436,29 @@ footer {
     display: none !important;
   }
 
-  /* Hide the entire website */
+  /* Hide all website elements */
   body * {
-    visibility: hidden !important;
+    display: none !important;
+  }
+
+  /* Remove parent layouts */
+  main.page,
+  #visitor-section {
+    display: contents !important;
   }
 
   /* Show only voucher */
-  #voucher-result,
-  #voucher-result * {
-    visibility: visible !important;
-  }
-
-  /* Remove voucher from website layout */
   #voucher-result {
     display: block !important;
+    position: relative !important;
 
-    position: fixed !important;
-
-    top: 15mm !important;
-    left: 10mm !important;
-
-    width: 190mm !important;
-    max-width: 190mm !important;
+    width: 180mm !important;
+    max-width: 100% !important;
 
     height: auto !important;
-    max-height: 260mm !important;
+    max-height: none !important;
 
-    margin: 0 !important;
+    margin: 25mm auto 0 !important;
     padding: 12mm !important;
 
     box-sizing: border-box !important;
@@ -478,31 +469,52 @@ footer {
     border: 3px dashed #176b37 !important;
     border-radius: 12px !important;
 
-    overflow: hidden !important;
+    overflow: visible !important;
 
-    page-break-inside: avoid !important;
     break-inside: avoid !important;
+    page-break-inside: avoid !important;
+
+    text-align: center !important;
+  }
+
+  /* Restore voucher contents */
+  #voucher-result * {
+    display: revert !important;
+    visibility: visible !important;
+    color: black;
   }
 
   #voucher-result h2 {
+    display: block !important;
     color: #176b37 !important;
     font-size: 22pt !important;
+    margin: 8mm 0 !important;
+  }
+
+  #voucher-result h3 {
+    display: block !important;
+    font-size: 17pt !important;
+    margin: 6mm 0 !important;
   }
 
   #voucher-result p {
+    display: block !important;
     background: white !important;
     color: black !important;
     font-size: 13pt !important;
     padding: 3mm !important;
-    margin: 2mm 0 !important;
+    margin: 3mm 0 !important;
   }
 
-  .voucher-code {
-    font-size: 22pt !important;
+  #voucher-result .voucher-code {
+    display: inline-block !important;
     color: #176b37 !important;
+    font-size: 23pt !important;
+    font-weight: bold !important;
   }
 
-  .voucher-actions {
+  /* Hide buttons */
+  #voucher-result .voucher-actions {
     display: none !important;
   }
 
