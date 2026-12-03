@@ -416,22 +416,24 @@ footer {
 
 /* Print Only Voucher - Single Page */
 
+/* FINAL - ONE PAGE VOUCHER PRINT */
+
 @media print {
 
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 10mm;
   }
 
   html,
   body {
-    width: 210mm !important;
-    height: auto !important;
+    width: 100% !important;
+    height: 0 !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: hidden !important;
     background: white !important;
-    overflow: visible !important;
   }
 
   body::before,
@@ -439,74 +441,72 @@ footer {
     display: none !important;
   }
 
+  /* Hide the entire website */
   body * {
     visibility: hidden !important;
   }
 
-  .page {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: white !important;
-  }
-
+  /* Show only voucher */
   #voucher-result,
   #voucher-result * {
     visibility: visible !important;
   }
 
+  /* Remove voucher from website layout */
   #voucher-result {
     display: block !important;
-    position: absolute !important;
-    top: 25mm !important;
-    left: 15mm !important;
-    width: 180mm !important;
-    max-height: 240mm !important;
+
+    position: fixed !important;
+
+    top: 15mm !important;
+    left: 10mm !important;
+
+    width: 190mm !important;
+    max-width: 190mm !important;
+
+    height: auto !important;
+    max-height: 260mm !important;
+
     margin: 0 !important;
-    padding: 15mm !important;
+    padding: 12mm !important;
+
     box-sizing: border-box !important;
+
     background: white !important;
     color: black !important;
+
     border: 3px dashed #176b37 !important;
     border-radius: 12px !important;
+
     overflow: hidden !important;
+
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
   #voucher-result h2 {
-    font-size: 24pt !important;
     color: #176b37 !important;
-    margin: 8mm 0 !important;
-  }
-
-  #voucher-result h3 {
-    font-size: 17pt !important;
-    margin: 6mm 0 !important;
+    font-size: 22pt !important;
   }
 
   #voucher-result p {
-    padding: 4mm !important;
-    margin: 3mm 0 !important;
-    font-size: 13pt !important;
     background: white !important;
     color: black !important;
+    font-size: 13pt !important;
+    padding: 3mm !important;
+    margin: 2mm 0 !important;
   }
 
   .voucher-code {
     font-size: 22pt !important;
-    padding: 5mm 8mm !important;
+    color: #176b37 !important;
   }
 
   .voucher-actions {
     display: none !important;
   }
-}
 
+}
 </style>
 </head>
 
