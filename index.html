@@ -413,46 +413,100 @@ footer {
 
 /* Print Voucher */
 
+
+/* Print Only Voucher - Single Page */
+
 @media print {
+
   @page {
-    margin: 15mm;
+    size: A4 portrait;
+    margin: 0;
   }
 
+  html,
   body {
-    padding: 0;
-    background: white;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
   }
 
   body::before,
   body::after {
-    display: none;
+    display: none !important;
   }
 
   body * {
-    visibility: hidden;
+    visibility: hidden !important;
+  }
+
+  .page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
   }
 
   #voucher-result,
   #voucher-result * {
-    visibility: visible;
+    visibility: visible !important;
   }
 
   #voucher-result {
     display: block !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    background: white;
-    color: black;
-    border: 2px dashed #176b37;
+    position: absolute !important;
+    top: 25mm !important;
+    left: 15mm !important;
+    width: 180mm !important;
+    max-height: 240mm !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+    box-sizing: border-box !important;
+    background: white !important;
+    color: black !important;
+    border: 3px dashed #176b37 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #voucher-result h2 {
+    font-size: 24pt !important;
+    color: #176b37 !important;
+    margin: 8mm 0 !important;
+  }
+
+  #voucher-result h3 {
+    font-size: 17pt !important;
+    margin: 6mm 0 !important;
+  }
+
+  #voucher-result p {
+    padding: 4mm !important;
+    margin: 3mm 0 !important;
+    font-size: 13pt !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .voucher-code {
+    font-size: 22pt !important;
+    padding: 5mm 8mm !important;
   }
 
   .voucher-actions {
     display: none !important;
   }
 }
+
 </style>
 </head>
 
